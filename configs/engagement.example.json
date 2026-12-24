@@ -1,0 +1,29 @@
+{
+  "id": "ENG-2026-ACME-DMZ",
+  "client": "ACME Corp",
+  "authorization": "Signed Rules of Engagement v3 — contract ACME-PT-2026-11 (on file)",
+  "not_before": "2026-12-01T00:00:00Z",
+  "not_after": "2026-12-31T23:59:59Z",
+  "rules": [
+    {
+      "pattern": "*.dmz.acme.example",
+      "allow": true,
+      "note": "DMZ web tier — in scope"
+    },
+    {
+      "pattern": "10.20.0.0/24",
+      "allow": true,
+      "note": "DMZ subnet — in scope"
+    },
+    {
+      "pattern": "10.20.0.1",
+      "allow": false,
+      "note": "Gateway / shared infra — explicitly OUT of scope, do not touch"
+    },
+    {
+      "pattern": "db.dmz.acme.example",
+      "allow": false,
+      "note": "Production database — carve-out, never test"
+    }
+  ]
+}
